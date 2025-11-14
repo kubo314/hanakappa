@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>はなかっぱ語</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+        * {
+            box-sizing: border-box;
+            font-family: "Noto Sans JP", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            padding: 10px;
+        }
+        input {
+            width: 100%;
+        }
+        .warn {
+            background-color: #ffaaaa;
+        }
+        .result_area {
+            width: 100%;
+            padding: 10px;
+            background-color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>変な言葉？！</h1>
+    <input type="text">
+    <span>※表にない文字はハイライトしてそのまま表示します</span><br>
+    <span>※ひらがな/カタカナで入力してね</span>
+    <div class="result_area">
+        <span class="result">&nbsp;</span>
+    </div>
+    <script>
+        const conv_table = {
+            "あ": "ちゃー",
+            "い": "ぷー",
+            "う": "きゃん",
+            "え": "ほんにゃら",
+            "お": "ぎん",
+            "か": "ふにゃ",
+            "き": "あっぽ",
+            "く": "こーん",
+            "け": "とん",
+            "こ": "びろ",
+            "さ": "やっほ",
+            "し": "はにゃ",
+            "す": "じゆ",
+            "せ": "きら",
+            "そ": "ぱん",
+            "た": "ぺろ",
+            "ち": "こん",
+            "つ": "じゅ",
+            "て": "きらーん",
+            "と": "ぴろ",
+            "な": "るん",
+            "に": "ぐじゃ",
+            "ぬ": "がふ",
+            "ね": "ぴーん",
+            "の": "ぼー",
+            "は": "らん",
+            "ひ": "ど",
+            "ふ": "だだ",
+            "へ": "ぼぐ",
+            "ほ": "どど",
+            "ま": "ぬあ",
+            "み": "つる",
+            "む": "ごん",
+            "め": "いい",
+            "も": "ばば",
+            "や": "がん",
+            "ゆ": "ぎん",
+            "よ": "ぐん",
+            "ら": "ぽん",
+            "り": "ぐぐ",
+            "る": "どーん",
+            "れ": "ぜっぺ",
+            "ろ": "ばろ",
+            "わ": "ぎー",
+            "ゐ": "ぷー",
+            "ゑ": "ほんにゃら",
+            "を": "るる",
+            "ん": "ぺー",
+            "ゔ": "ゔ",
+            "が": "が",
+            "ご": "ここ",
+            "で": "どん",
+            "べ": "ぎゆ",
+            "っ": "しゅ",
+            "ゃ": "かん",
+            "ゅ": "きん",
+            "ょ": "くん",
+            "ア": "チャー",
+            "イ": "プー",
+            "ウ": "キャン",
+            "エ": "ホンニャラ",
+            "オ": "ギン",
+            "カ": "フニャ",
+            "キ": "アッポ",
+            "ク": "コーン",
+            "ケ": "トン",
+            "コ": "ビロ",
+            "サ": "ヤッホ",
+            "シ": "ハニャ",
+            "ス": "ジユ",
+            "セ": "キラ",
+            "ソ": "パン",
+            "タ": "ペロ",
+            "チ": "コン",
+            "ツ": "ジュ",
+            "テ": "キラーン",
+            "ト": "ピロ",
+            "ナ": "ルン",
+            "ニ": "グジャ",
+            "ヌ": "ガフ",
+            "ネ": "ピーン",
+            "ノ": "ボー",
+            "ハ": "ラン",
+            "ヒ": "ド",
+            "フ": "ダダ",
+            "ヘ": "ボグ",
+            "ホ": "ドド",
+            "マ": "ヌア",
+            "ミ": "ツル",
+            "ム": "ゴン",
+            "メ": "イイ",
+            "モ": "ババ",
+            "ヤ": "ガン",
+            "ユ": "ギン",
+            "ヨ": "グン",
+            "ラ": "ポン",
+            "リ": "ググ",
+            "ル": "ドーン",
+            "レ": "ゼッペ",
+            "ロ": "バロ",
+            "ワ": "ギー",
+            "ヰ": "プー",
+            "ヱ": "ホンニャラ",
+            "ヲ": "ルル",
+            "ン": "ペー",
+            "ガ": "ガ",
+            "ゴ": "ココ",
+            "デ": "ドン",
+            "ベ": "ギユ",
+            "ッ": "シュ",
+            "ャ": "カン",
+            "ュ": "キン",
+            "ョ": "クン",
+            "ー": "ばーん   "
+        }
+
+        function conv_str(text) {
+            let result = "";
+            for (let char of text) {
+                result += (conv_table[char] || `<span class="warn">${char}</span>`);
+            }
+            return result;
+        }
+
+        const input_elem = document.querySelector("input");
+        const result_elem = document.querySelector(".result");
+        input_elem.addEventListener("input", function () {
+            result_elem.innerHTML = (
+                conv_str( (input_elem.value || "").normalize("NFKC") )
+                || "&nbsp;"
+            );
+        });
+    </script>
+</body>
+
+</html>
